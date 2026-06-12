@@ -1,0 +1,168 @@
+/* ============================================
+   Configurações — Abas e Customizações
+   ============================================ */
+
+/* ---- Main page container ---- */
+.lancamentos-container,
+.config-container {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  /* Não usar overflow-x: hidden aqui — mata o popover de colunas */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ---- Tab content — never grows wider than parent ---- */
+.config-tab-content {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: visible; /* precisa de visible p/ popover de colunas aparecer */
+  animation: fadeIn 0.2s ease forwards;
+}
+
+.config-tabs-nav {
+  display: flex;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1px;
+  overflow-x: auto;
+}
+
+.config-tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted-foreground);
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-family);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+}
+
+.config-tab-btn:hover {
+  color: var(--foreground);
+  border-bottom-color: var(--border-hover);
+}
+
+.config-tab-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 600;
+}
+
+/* ---- KPI grid — all cards always visible ---- */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-bottom: var(--space-5);
+}
+
+/* 5 KPI cards (ex: Contas a Receber) */
+.kpi-grid.kpi-grid-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+/* 3 KPI cards */
+.kpi-grid.kpi-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* 2 KPI cards */
+.kpi-grid.kpi-grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Responsive: viewport estreita — 2 colunas */
+@media (max-width: 960px) {
+  .kpi-grid,
+  .kpi-grid.kpi-grid-5 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .kpi-grid.kpi-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Responsive: muito estreita — 1 coluna */
+@media (max-width: 500px) {
+  .kpi-grid,
+  .kpi-grid.kpi-grid-3,
+  .kpi-grid.kpi-grid-5 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- KPI stat cards ---- */
+.stat-card {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 10px;
+  border: 1px solid #e4e4e7;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+.stat-card-label {
+  font-size: 11px;
+  color: #71717a;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.stat-card-value {
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* Fallback override para os inline styles nos cards das abas */
+.stat-card > div:nth-child(1) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stat-card > div:nth-child(2) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: clamp(18px, 2vw + 10px, 24px) !important;
+}
+
+/* Custom form additions */
+.veiculo-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .veiculo-form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .veiculo-form-full {
+    grid-column: span 2;
+  }
+}
+
+.btn-primary {
+  background: #18181b !important;
+  color: #ffffff !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+  border: none !important;
+}

@@ -1,0 +1,38 @@
+--- src/hooks/useCaixa.js
++++ src/hooks/useCaixa.js
+@@ -14,6 +14,7 @@
+ 
+   const fetchItems = useCallback(async () => {
++    console.log('[useCaixa] fetchItems called, empresaId:', empresaId);
+     if (!empresaId) {
+       setIsLoading(false);
+       return;
+     }
+     try {
+       setIsLoading(true);
+       const { data, error } = await supabase
+         .from('lancamentos_caixa')
+         .select(`
+           *,
+           parceiro:parceiros(id, nome),
+           plano_conta:plano_contas(id, codigo, nome)
+         `)
+         .order('data', { ascending: false })
+         .order('created_at', { ascending: false });
+ 
+       if (error) throw error;
++      console.log('[useCaixa] fetched items length:', data?.length);
+       setItems(data || []);
+     } catch (err) {
+       console.error(err);
+       toastRef.current?.('Erro ao buscar caixa', err.message, 'error');
+     } finally {
++      console.log('[useCaixa] setting isLoading false');
+       setIsLoading(false);
+     }
+   }, [empresaId]);
+ 
+   useEffect(() => {
++    console.log('[useCaixa] useEffect triggered');
+     fetchItems();
+   }, [fetchItems]);

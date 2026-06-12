@@ -1,0 +1,10 @@
+--- src/components/lancamentos/TabDiesel.jsx
++++ src/components/lancamentos/TabDiesel.jsx
+@@ -16,6 +16,8 @@
+   const { items: planoContas } = usePlanoContas();
+   const { items: veiculos } = useVeiculos();
+   
++  console.log('[TabDiesel] render, isLoading:', isLoading, 'items length:', items.length);
++
+   const [modalOpen, setModalOpen] = useState(false);
+   const [confirmOpen, setConfirmOpen] = useState(false);

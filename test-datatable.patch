@@ -1,0 +1,11 @@
+--- src/components/shared/DataTable.jsx
++++ src/components/shared/DataTable.jsx
+@@ -351,6 +351,8 @@
+   const allSelected = selectable && filteredData.length > 0 && filteredData.every(r => selectedRowIds.includes(r.id));
+   const someSelected = selectable && filteredData.some(r => selectedRowIds.includes(r.id)) && !allSelected;
+ 
++  console.log('[DataTable] render:', title, 'isLoading:', isLoading, 'data length:', data.length);
++
+   return (
+     <div className="data-table-wrapper">
+       {(title || searchKeys.length > 0) && (
